@@ -1,20 +1,3 @@
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
-**Table of Contents**
-
-- [Get latest sources:](#get-latest-sources)
-- [Change version in xpython/version.py:](#change-version-in-xpythonversionpy)
-- [Update ChangeLog:](#update-changelog)
-- [Update NEWS.md from ChangeLog. Then:](#update-newsmd-from-changelog-then)
-- [Make sure pyenv is running and check newer versions](#make-sure-pyenv-is-running-and-check-newer-versions)
-- [Make packages and check](#make-packages-and-check)
-- [Check package on github](#check-package-on-github)
-- [Release on Github](#release-on-github)
-- [Pull tags:](#pull-tags)
-- [Upload to PyPI](#upload-to-pypi)
-- [Move dist files to uploaded](#move-dist-files-to-uploaded)
-- [Bump version to dev](#bump-version-to-dev)
-
-<!-- markdown-toc end -->
 # Get latest sources:
 
     git pull
@@ -39,7 +22,8 @@
 
 # Make sure pyenv is running and check newer versions
 
-    $ admin-tools/check-versions.sh
+    $ admin-tools/check-newest-versions.sh
+    $ admin-tools/check-3.3-3-5-versions.sh
 
 # Python before 3.6
 
