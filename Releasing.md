@@ -2,7 +2,7 @@
 **Table of Contents**
 
 - [Get latest sources:](#get-latest-sources)
-- [Change version in xxpython/version.py:](#change-version-in-uncompyle6versionpy)
+- [Change version in xpython/version.py:](#change-version-in-xpythonversionpy)
 - [Update ChangeLog:](#update-changelog)
 - [Update NEWS.md from ChangeLog. Then:](#update-newsmd-from-changelog-then)
 - [Make sure pyenv is running and check newer versions](#make-sure-pyenv-is-running-and-check-newer-versions)
