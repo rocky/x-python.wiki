@@ -19,10 +19,10 @@
 
     git pull
 
-# Change version in uncompyle6/version.py:
+# Change version in xpython/version.py:
 
-    $ emacs uncompyle6/version.py
-    $ source uncompyle6/version.py
+    $ emacs xpython/version.py
+    $ source xpython/version.py
     $ echo $__version__
     $ git commit -m"Get ready for release $__version__" .
 
@@ -41,53 +41,41 @@
 
     $ admin-tools/check-newest-versions.sh
 
-# Python 3.3-3.5
+# Python before 3.6
 
-    $ . ./admin-tools/setup-python-3.3.sh
+    $ . ./admin-tools/setup-python-3.5.sh
     $ git merge master
     $ make check-full
-    $ ./admin-tools/check-3.3-3.5-versions.sh
     $ git push origin HEAD
     
-# Python 2.4-2.7
-    $ . ./admin-tools/setup-python-2.4.sh
-    $ git merge python-3.3-to-3.5
-    $ make check-full
-    $ . ./admin-tools/check-2.4-2.7-versions.sh 
-    $ git push origin HEAD
-
 # Make packages and check
 
-    $ admin-tools/make-dist-2.4-2.7.sh
+    $ admin-tools/make-dist.sh
     $ pyenv local 3.9.7
-    $ twine check dist/uncompyle6-$__version__*
-    $ git tag release-python-2.4-$__version__
-    $ . ./admin-tools/make-dist-3.3-3.5.sh
-    $ . ./admin-tools/make-dist-newest.sh
-    $ twine check dist/uncompyle6-$__version__*
+    $ twine check dist/xpython-$__version__*
 
 # Check package on github
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/python-uncompyle6.git#egg=uncompyle6
-    $ uncompyle6 --version
-    $ uncompyle6 src/uncompyle6/__pycache__/__pkginfo__.cpython-38.pyc
-    $ pip uninstall uncompyle6
+    $ pip install -e git://github.com/rocky/python-xpython.git#egg=xpython
+    $ xpython --version
+    $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
+    $ pip uninstall xpython
     $ popd
 
 # Release on Github
 
-Goto https://github.com/rocky/python-uncompyle6/releases/new
+Goto https://github.com/rocky/python-xpython/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
 Todo: turn this into a script in `admin-tools`
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/python-uncompyle6.git@$__version__#egg=uncompyle6
-    $ uncompyle6 --version
-    $ uncompyle6 src/uncompyle6/__pycache__/__pkginfo__.cpython-38.pyc
-    $ pip uninstall uncompyle6
+    $ pip install -e git://github.com/rocky/python-xpython.git@$__version__#egg=xpython
+    $ xpython --version
+    $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
+    $ pip uninstall xpython
     $ popd
 
 # Pull tags:
@@ -96,14 +84,14 @@ Todo: turn this into a script in `admin-tools`
 
 # Upload to PyPI
 
-    $ twine upload dist/uncompyle6-${__version__}*
+    $ twine upload dist/xpython-${__version__}*
 
-Check on https://pypi.org/project/uncompyle6/
+Check on https://pypi.org/project/xpython/
 
 # Move dist files to uploaded
 
-    $ mv -v dist/uncompyle6-${__version__}* dist/uploaded
+    $ mv -v dist/xpython-${__version__}* dist/uploaded
 
 # Bump version to dev
 
-In `uncompyle6/version.py` bump number and add `.dev0`.
+In `xpython/version.py` bump number and add `.dev0`.
