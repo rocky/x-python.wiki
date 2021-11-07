@@ -41,7 +41,7 @@
 # Check package on github
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/python-xpython.git#egg=xpython
+    $ pip install -e git://github.com/rocky/xpython.git#egg=xpython
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
     $ pip uninstall xpython
@@ -49,14 +49,14 @@
 
 # Release on Github
 
-Goto https://github.com/rocky/python-xpython/releases/new
+Goto https://github.com/rocky/xpython/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
 Todo: turn this into a script in `admin-tools`
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/python-xpython.git@$__version__#egg=xpython
+    $ pip install -e git://github.com/rocky/xpython.git@$__version__#egg=xpython
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
     $ pip uninstall xpython
