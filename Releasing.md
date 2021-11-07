@@ -36,7 +36,7 @@
 
     $ admin-tools/make-dist.sh
     $ pyenv local 3.9.7
-    $ twine check dist/xpython-$__version__*
+    $ twine check dist/x_python-$__version__*
 
 # Check package on github
 
