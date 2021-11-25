@@ -57,7 +57,7 @@
     $ pip install -e git://github.com/rocky/xpython.git#egg=x-python
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
-    $ pip uninstall xpython
+    $ pip uninstall x-python
     $ popd
 
 # Release on Github
@@ -72,7 +72,7 @@ Todo: turn this into a script in `admin-tools`
     $ pip install -e git://github.com/rocky/xpython.git@$__version__#egg=x-python
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
-    $ pip uninstall xpython
+    $ pip uninstall x-python
     $ popd
 
 # Pull tags:
