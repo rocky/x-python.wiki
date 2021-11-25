@@ -23,13 +23,25 @@
 # Make sure pyenv is running and check newer versions
 
     $ admin-tools/check-newest-versions.sh
-    $ admin-tools/check-3.3-3-5-versions.sh
 
 # Python before 3.6
 
-    $ . ./admin-tools/setup-python-3.5.sh
+    $ . ./admin-tools/setup-python-3.3.sh
     $ git merge master
     $ make check-full
+    $ git push origin HEAD
+    $ admin-tools/check-3.3-3.5-versions.sh
+    $ . ./admin-tools/setup-python-3.1.sh
+    $ git merge python-3.3
+    $ make check-full
+    $ git push origin HEAD
+    $ make check-full
+    $ admin-tools/check-3.1-3.2-versions.sh
+    $ git push origin HEAD
+    $ . ./admin-tools/setup-python-2.7.sh
+    $ git merge python-3.1
+    $ make check-full
+    $ admin-tools/check-3.1-3.2-versions.sh
     $ git push origin HEAD
     
 # Make packages and check
