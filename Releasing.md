@@ -47,12 +47,12 @@
 # Make packages and check
 
     $ admin-tools/make-dist.sh
-    $ pyenv local 3.9.7
+    $ pyenv local 3.9.10
     $ twine check dist/x_python-$__version__*
 
 # Check package on github
 
-    $ pushd /tmp/gittest
+    $ $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pip install -e git://github.com/rocky/xpython.git#egg=xpython
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
