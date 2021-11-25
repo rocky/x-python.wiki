@@ -54,7 +54,7 @@
 
     $ $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
     $ pyenv local 3.8.6
-    $ pip install -e git://github.com/rocky/xpython.git#egg=xpython
+    $ pip install -e git://github.com/rocky/xpython.git#egg=x-python
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
     $ pip uninstall xpython
@@ -69,7 +69,7 @@ Now check the *tagged* release. (Checking the untagged release was previously do
 Todo: turn this into a script in `admin-tools`
 
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/xpython.git@$__version__#egg=xpython
+    $ pip install -e git://github.com/rocky/xpython.git@$__version__#egg=x-python
     $ xpython --version
     $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
     $ pip uninstall xpython
