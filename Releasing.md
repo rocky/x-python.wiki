@@ -81,13 +81,13 @@ Todo: turn this into a script in `admin-tools`
 
 # Upload to PyPI
 
-    $ twine upload dist/xpython-${__version__}*
+    $ twine upload dist/x[-_]python-${__version__}*
 
-Check on https://pypi.org/project/xpython/
+Check on https://pypi.org/project/x=python/
 
 # Move dist files to uploaded
 
-    $ mv -v dist/xpython-${__version__}* dist/uploaded
+    $ mv -v dist/x[-_]python-${__version__}* dist/uploaded
 
 # Bump version to dev
 
