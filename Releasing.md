@@ -1,6 +1,26 @@
+<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
+**Table of Contents**
+
+- [Get latest sources:](#get-latest-sources)
+- [Change version in xpython/version.py:](#change-version-in-xpythonversionpy)
+- [Update ChangeLog:](#update-changelog)
+- [Update NEWS.md from ChangeLog. Then:](#update-newsmd-from-changelog-then)
+- [Python 3.3 to 3.5](#python-33-to-35)
+- [Python 3.1 to 3.2](#python-31-to-32)
+- [Python 2.4 to 2.7](#python-24-to-27)
+- [Make packages and check](#make-packages-and-check)
+- [Check package on github](#check-package-on-github)
+- [Release on Github](#release-on-github)
+- [Get on PyPI](#get-on-pypi)
+- [Push/pull tags:](#pushpull-tags)
+- [Move dist files to uploaded](#move-dist-files-to-uploaded)
+- [Bump version to dev](#bump-version-to-dev)
+
+<!-- markdown-toc end -->
+
 # Get latest sources:
 
-    git pull
+    $ git pull
 
 # Change version in xpython/version.py:
 
@@ -16,39 +36,34 @@
 #  Update NEWS.md from ChangeLog. Then:
 
     $ emacs NEWS.md
-    $ make check
+    $ remake -c check
     $ git commit --amend .
     $ git push   # get CI testing going early
+    $ ./admin-tools/check-newest-versions.sh
 
-# Make sure pyenv is running and check newer versions
+# Python 3.3 to 3.5
 
-    $ admin-tools/check-newest-versions.sh
+    $ ./admin-tools/merge-for-3.3.sh
+    $ make check-full
+    $ ./admin-tools/check-3.3-3.5-versions.sh
+    $ git push origin HEAD
 
-# Python before 3.6
+# Python 3.1 to 3.2
 
-    $ . ./admin-tools/setup-python-3.3.sh
-    $ git merge master
+    $ ./admin-tools/merge-for-3.1.sh
     $ make check-full
     $ git push origin HEAD
-    $ admin-tools/check-3.3-3.5-versions.sh
-    $ . ./admin-tools/setup-python-3.1.sh
-    $ git merge python-3.3
-    $ make check-full
-    $ git push origin HEAD
-    $ make check-full
-    $ admin-tools/check-3.1-3.2-versions.sh
-    $ git push origin HEAD
-    $ . ./admin-tools/setup-python-2.7.sh
-    $ git merge python-3.1
-    $ make check-full
-    $ admin-tools/check-3.1-3.2-versions.sh
-    $ git push origin HEAD
-    
+
+# Python 2.4 to 2.7
+
+    $ ./admin-tools/merge-for-2.4.sh
+
 # Make packages and check
 
-    $ admin-tools/make-dist.sh
-    $ pyenv local 3.9.9
-    $ twine check dist/x_python-$__version__*
+    $ ./admin-tools/make-dist-3.1-3.2.sh
+    $ ./admin-tools/make-dist-3.3-3.5.sh
+    $ ./admin-tools/make-newest-dist.sh
+	$ twine check dist/x[-_]python-$__version__*
 
 # Check package on github
 
@@ -62,33 +77,35 @@
 
 # Release on Github
 
-Goto https://github.com/rocky/xpython/releases/new
+Goto https://github.com/rocky/x-python/releases/new
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
 Todo: turn this into a script in `admin-tools`
 
+	$ git pull # to pull down new tag
     $ pushd /tmp/gittest
-    $ pip install -e git://github.com/rocky/xpython.git@$__version__#egg=x-python
-    $ xpython --version
-    $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
-    $ pip uninstall x-python
-    $ popd
+	$ pyenv local 3.7.5
+	$ pip install -e git://github.com/rocky/x-python.git@${VERSION}#egg=x-python
+	$ xpython -V # see that new version appears
+	$ pip uninstall x-python
+	$ popd
 
-# Pull tags:
+# Get on PyPI
 
+	$ twine upload dist/x[-_]python-${__version__}*
+
+Check on https://pypi.org/project/x-python/
+
+# Push/pull tags:
+
+    $ git push --tags
     $ git pull --tags
-
-# Upload to PyPI
-
-    $ twine upload dist/x[-_]python-${__version__}*
-
-Check on https://pypi.org/project/x=python/
 
 # Move dist files to uploaded
 
-    $ mv -v dist/x[-_]python-${__version__}* dist/uploaded
+	$ mv -v dist/x[_-]python-${__version__}* dist/uploaded
 
 # Bump version to dev
 
-In `xpython/version.py` bump number and add `.dev0`.
+In `xdis/version.py bump number and add `.dev0`.
