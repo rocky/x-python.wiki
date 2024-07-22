@@ -61,17 +61,19 @@
 # Make packages and check
 
     $ ./admin-tools/make-dist-3.1-3.2.sh
+	$ git tag release-python-3.1-$__version__
     $ ./admin-tools/make-dist-3.3-3.5.sh
+	$ git tag release-python-3.3-$__version__
     $ ./admin-tools/make-newest-dist.sh
 	$ twine check dist/x[-_]python-$__version__*
 
 # Check package on github
 
     $ $ [[ ! -d /tmp/gittest ]] && mkdir /tmp/gittest; pushd /tmp/gittest
-    $ pyenv local 3.8.6
-    $ pip install -e git://github.com/rocky/xpython.git#egg=x-python
+    $ pyenv local 3.8.17 # Or some other non-current version
+    $ pip install -e git+https://github.com/rocky/xpython.git#egg=x-python
     $ xpython --version
-    $ xpython src/xpython/__pycache__/__pkginfo__.cpython-38.pyc
+    $ xpython src/x-python/xpython/__pycache__/vm.cpython-38.pyc
     $ pip uninstall x-python
     $ popd
 
