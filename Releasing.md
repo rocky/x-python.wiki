@@ -1,22 +1,6 @@
-<!-- markdown-toc start - Don't edit this section. Run M-x markdown-toc-refresh-toc -->
-**Table of Contents**
+# Look at the PyPI page for errors in documentation
 
-- [Get latest sources:](#get-latest-sources)
-- [Change version in xpython/version.py:](#change-version-in-xpythonversionpy)
-- [Update ChangeLog:](#update-changelog)
-- [Update NEWS.md from ChangeLog. Then:](#update-newsmd-from-changelog-then)
-- [Python 3.3 to 3.5](#python-33-to-35)
-- [Python 3.1 to 3.2](#python-31-to-32)
-- [Python 2.4 to 2.7](#python-24-to-27)
-- [Make packages and check](#make-packages-and-check)
-- [Check package on github](#check-package-on-github)
-- [Release on Github](#release-on-github)
-- [Get on PyPI](#get-on-pypi)
-- [Push/pull tags:](#pushpull-tags)
-- [Move dist files to uploaded](#move-dist-files-to-uploaded)
-- [Bump version to dev](#bump-version-to-dev)
-
-<!-- markdown-toc end -->
+Look at https://pypi.org/project/x-python/ and check over documentation.
 
 # Get latest sources:
 
@@ -32,14 +16,18 @@
 # Update ChangeLog:
 
     $ make ChangeLog
+    $ codespell ChangeLog
 
-#  Update NEWS.md from ChangeLog. Then:
+#  Update NEWS.md from ChangeLog.
 
     $ emacs NEWS.md
     $ remake -c check
     $ git commit --amend .
     $ git push   # get CI testing going early
-    $ ./admin-tools/check-newest-versions.sh
+
+# Make sure pyenv is running and check versions
+
+$ ./admin-tools/check-newest-versions.sh
 
 # Python 3.3 to 3.5
 
@@ -52,20 +40,21 @@
 
     $ ./admin-tools/merge-for-3.1.sh
     $ make check-full
+
     $ git push origin HEAD
 
 # Python 2.4 to 2.7
 
     $ ./admin-tools/merge-for-2.4.sh
 
-# Make packages and check
+# Make packages
 
+    $ ./admin-tools/make-dist-2.7.sh
     $ ./admin-tools/make-dist-3.1-3.2.sh
-	$ git tag release-python-3.1-$__version__
     $ ./admin-tools/make-dist-3.3-3.5.sh
-	$ git tag release-python-3.3-$__version__
     $ ./admin-tools/make-newest-dist.sh
-	$ twine check dist/x[-_]python-$__version__*
+	$ twine check dist/x_python-$__version__*
+
 
 # Check package on github
 
@@ -80,6 +69,12 @@
 # Release on Github
 
 Goto https://github.com/rocky/x-python/releases/new
+
+Set the version, copy the `NEWS.md` item, and upload the binaries.
+
+# Pull tag:
+
+	$ git pull --tags
 
 Now check the *tagged* release. (Checking the untagged release was previously done).
 
@@ -104,8 +99,9 @@ Check on https://pypi.org/project/x-python/
     $ git push --tags
     $ git pull --tags
 
-# Move dist files to uploaded
+# Move dist files to the``uploaded`` directory
 
+    $ mkdir dist/uploaded/$__version__/
 	$ mv -v dist/x[_-]python-${__version__}* dist/uploaded
 
 # Bump version to dev
